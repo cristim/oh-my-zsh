@@ -47,6 +47,22 @@ function aws_profiles() {
 function _aws_profiles() {
   reply=($(aws_profiles))
 }
+
+function aws_change_access_key {
+  if [[ "x$1" == "x" ]] then
+    echo "usage: $0 <profile.name>"
+    return 1
+  else
+    echo "Insert the credentials when asked."
+    asp $1
+    aws iam create-access-key
+    aws configure --profile $1
+    echo "You can now safely delete the old access key running 'aws iam delete-access-key --access-key-id ID'"
+    echo "Your current keys are:"
+    aws iam list-access-keys
+  fi
+}
+
 compctl -K _aws_profiles asp aws_change_access_key
 
 # AWS prompt
